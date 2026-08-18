@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Quiz Result</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="background">
+
+    <div class="result-container">
+
+        <div class="result-icon">
+            🏆
+        </div>
+
+
+        <h1>
+            Quiz Completed!
+        </h1>
+
+
+        <p class="result-title">
+            Your Score
+        </p>
+
+
+        <div class="score">
+
+            {{ score }}
+
+            <span>
+                / {{ total }}
+            </span>
+
+        </div>
+
+
+        {% if score == total %}
+
+            <h2 class="excellent">
+                🎉 Perfect Score!
+            </h2>
+
+            <p>
+                Excellent! You got every question correct.
+            </p>
+
+
+        {% elif score >= total / 2 %}
+
+            <h2 class="good">
+                👍 Good Job!
+            </h2>
+
+            <p>
+                Keep practicing and improve your score.
+            </p>
+
+
+        {% else %}
+
+            <h2 class="try-again">
+                💪 Keep Practicing!
+            </h2>
+
+            <p>
+                Don't give up. Try the quiz again!
+            </p>
+
+        {% endif %}
+
+
+        <a href="/" class="try-button">
+
+            Try Again
+
+            <span>→</span>
+
+        </a>
+
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

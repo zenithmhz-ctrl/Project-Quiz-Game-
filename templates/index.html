@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Quiz Master</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="background">
+
+    <div class="quiz-container">
+
+        <!-- HEADER -->
+
+        <div class="quiz-header">
+
+            <div>
+
+                <span class="small-title">
+                    KNOWLEDGE TEST
+                </span>
+
+                <h1>Quiz Master</h1>
+
+                <p>
+                    Test your knowledge and see how much you know!
+                </p>
+
+            </div>
+
+            <div class="quiz-icon">
+                🧠
+            </div>
+
+        </div>
+
+
+        <!-- PROGRESS -->
+
+        <div class="progress-section">
+
+            <div class="progress-text">
+
+                <span>
+                    Quiz Progress
+                </span>
+
+                <span>
+                    {{ questions|length }} Questions
+                </span>
+
+            </div>
+
+            <div class="progress-bar">
+
+                <div class="progress"></div>
+
+            </div>
+
+        </div>
+
+
+        <!-- QUIZ FORM -->
+
+        <form action="{{ url_for('submit') }}"
+              method="POST">
+
+
+            {% for q in questions %}
+
+            <!-- Save the question number -->
+
+            {% set question_number = loop.index0 %}
+
+
+            <div class="question-card">
+
+                <div class="question-number">
+
+                    Question {{ loop.index }}
+
+                </div>
+
+
+                <h2>
+
+                    {{ q.question }}
+
+                </h2>
+
+
+                <div class="options">
+
+
+                    {% for option in q.options %}
+
+                    <label class="option">
+
+
+                        <input
+
+                            type="radio"
+
+                            name="question{{ question_number }}"
+
+                            value="{{ option }}"
+
+                            required
+
+                        >
+
+
+                        <span class="custom-radio"></span>
+
+
+                        <span class="option-text">
+
+                            {{ option }}
+
+                        </span>
+
+
+                    </label>
+
+                    {% endfor %}
+
+
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+
+            <!-- SUBMIT BUTTON -->
+
+            <button
+                type="submit"
+                class="submit-btn"
+            >
+
+                <span>
+                    Submit Quiz
+                </span>
+
+                <span class="arrow">
+                    →
+                </span>
+
+            </button>
+
+
+        </form>
+
+
+        <!-- FOOTER -->
+
+        <div class="footer">
+
+            <span>
+                Made with Python + Flask
+            </span>
+
+            <span>
+                Good luck! 🍀
+            </span>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>
